@@ -34,20 +34,19 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     fetch('/releases.json',{cache:'no-cache'}).then(function(r){return r.json();}),
     fetch('/apps.json',{cache:'no-cache'}).then(function(r){return r.json();})
   ]).then(function(x){
-    var repo=x[0].repo||'mjtechtown/techtownapps';
-    var names={};(x[1].apps||[]).forEach(function(a){names[a.id]=a.name;});
-    return fetch('https://api.github.com/repos/'+repo+'/releases?per_page=100').then(function(r){
-      if(!r.ok)throw new Error('GitHub '+r.status);return r.json();
-    }).then(function(rels){return {rels:rels,names:names};});
+        var names={};(x[1].apps||[]).forEach(function(a){names[a.id]=a.name;});
+    return fetch('/api/stats',{cache:'no-cache'}).then(function(r){
+      return r.json().then(function(j){ if(!r.ok||j.error) throw new Error(j.error||r.status); return {rels:j.releases,updated:j.updated,names:names}; });
+    });
   }).then(function(d){
     var apps={};
     d.rels.forEach(function(rel){
-      var m=/^(.+)-v(.+)$/.exec(rel.tag_name);if(!m)return;
+      var m=/^(.+)-v(.+)$/.exec(rel.tag);if(!m)return;
       var id=m[1],ver=m[2];
       var a=apps[id]||(apps[id]={total:0,kinds:{},versions:[]});
       var vt=0;
-      rel.assets.forEach(function(as){a.total+=as.download_count;vt+=as.download_count;var k=kind(as.name);a.kinds[k]=(a.kinds[k]||0)+as.download_count;});
-      a.versions.push({ver:ver,date:(rel.published_at||'').slice(0,10),n:vt});
+      rel.files.forEach(function(as){a.total+=as.downloads;vt+=as.downloads;var k=kind(as.name);a.kinds[k]=(a.kinds[k]||0)+as.downloads;});
+      a.versions.push({ver:ver,date:rel.date,n:vt});
     });
     var html='';
     Object.keys(apps).forEach(function(id){
@@ -61,7 +60,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         '</tbody></table></div></section>';
     });
     document.getElementById('out').innerHTML=html||'<p class="sub">No releases yet.</p>';
-    document.getElementById('note').textContent='Live numbers from the download server. Counted since 15 Dec 2026.';
+    document.getElementById('note').textContent='Counted since 15 Dec 2026. Updates every 15 minutes (last: '+new Date(d.updated).toLocaleString()+').';
   }).catch(function(e){
     document.getElementById('note').textContent='Could not load the numbers right now ('+e.message+'). Try again in a few minutes.';
   });
