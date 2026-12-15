@@ -1,2 +1,2 @@
-/apps/:id    /app.html    200
-/apps/:id/   /app.html    200
+/apps/:id    /app    200
+/apps/:id/   /app    200
