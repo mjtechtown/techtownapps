@@ -40,6 +40,23 @@ Ei file bodlalei website bodle jay — Cloudflare 1–2 minute-e nijei notun ver
 
 (`//` diye lekha comment gulo shudhu bojhanor jonno — asol file-e diben na.)
 
+### Bangla lekha (`"bn"`)
+
+Website-e English/বাংলা toggle ache. Prottek app-e ekta `"bn": { ... }` ghor thake — sekhane oi app-er lekha gulor Bangla. Ja `bn`-e nai, Bangla mode-e-o seta English-e dekhabe. Jemon:
+
+```json
+"bn": {
+  "summary": "...",
+  "tagline": "...",
+  "description": "...",
+  "requirements": "Android 7.0 বা নতুন",
+  "downloads": [ { "key": "android", "label": "অ্যান্ড্রয়েডের জন্য ডাউনলোড", "kind": "APK" } ],
+  "featuresTitle": "...", "featuresIntro": "...",
+  "features": [ { "title": "...", "text": "..." } ],
+  "install":  [ { "title": "...", "text": "..." } ]
+}
+```
+
 ## Kaj onujayi
 
 **App lukate:** `"status": "live"` ke `"hidden"` korun.
@@ -50,6 +67,8 @@ Ei file bodlalei website bodle jay — Cloudflare 1–2 minute-e nijei notun ver
 1. Icon upload: `public/assets/apps` folder → **Add file → Upload files** → PNG icon (256×256 bhalo) din, nam dien jemon `myapp.png`.
 2. `apps.json` e sheshe ekta app-er `{ ... }` block copy kore paste korun (ager block-er `}` er por `,` dite bhulben na), tarpor lekha bodlan.
 3. Prothome `"status": "soon"` rakhun.
+
+**Nijer repo-te release kora app (jemon Auto Reloader):** Website repo-r robot protি ghonta oi repo-r latest release dekhe `releases.json` nijei update kore (`.github/workflows/sync-releases.yml`). Notun emon app jog korte oi file-e ekta line jog korte hobe.
 
 **Download file (APK/EXE):** Egulo app-er build robot (GitHub Actions) nijei ei repo-r **Releases**-e upload kore ar `public/releases.json` update kore. Haate korte chaile:
 1. Repo → **Releases → Draft a new release**

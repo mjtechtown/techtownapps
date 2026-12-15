@@ -1,0 +1,39 @@
+name: Sync app releases
+
+# Apps that publish to their own public repo (Auto Reloader) are checked every
+# hour; a new release updates public/releases.json and the site redeploys.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/sync-releases.yml
+      - tools/sync-github-release.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-releases
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auto Reloader
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/sync-github-release.py autoreloader mjtechtown/AutoReloader android=AutoReloader.apk
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then echo "No new releases"; exit 0; fi
+          git config user.name "TechTown Apps bot"
+          git config user.email "ci@users.noreply.github.com"
+          git add public/releases.json
+          git commit -qm "Sync app releases"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main

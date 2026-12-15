@@ -37,7 +37,7 @@ export async function onRequest({ request, params, env }) {
   const file = app && app.files && app.files[key];
   if (!app || !app.tag || !file || !file.name) return notFound(request, id);
 
-  const repo = releases.repo || 'mjtechtown/techtownapps';
+  const repo = app.repo || releases.repo || 'mjtechtown/techtownapps';
   const src = `https://github.com/${repo}/releases/download/${encodeURIComponent(app.tag)}/${encodeURIComponent(file.name)}`;
 
   const upstream = await fetch(src, {

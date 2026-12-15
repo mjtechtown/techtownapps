@@ -76,20 +76,90 @@
           "title": "Connect",
           "text": "Open MultiDesk on both. On the same WiFi they find each other; away from home, type your network number."
         }
-      ]
+      ],
+      "bn": {
+        "summary": "ফোন আর পিসির মধ্যে ফাইল পাঠান, ফোন দিয়ে কম্পিউটার কন্ট্রোল করুন, আর ফোনকে ওয়েবক্যাম বানান।",
+        "tagline": "আপনার প্রতিদিনের ডিজিটাল টুলকিট",
+        "description": "ফোন আর পিসির মধ্যে ফাইল পাঠান, যেকোনো জায়গা থেকে কম্পিউটার কন্ট্রোল করুন, আর ফোনকে ওয়েবক্যাম হিসেবে ব্যবহার করুন — সবকিছু একটা ফ্রি অ্যাপে।",
+        "requirements": "Windows 10/11 · Android 6.0 বা নতুন",
+        "downloads": [
+          {
+            "key": "android",
+            "label": "অ্যান্ড্রয়েডের জন্য ডাউনলোড",
+            "kind": "APK"
+          },
+          {
+            "key": "windows",
+            "label": "উইন্ডোজের জন্য ডাউনলোড",
+            "kind": "Setup"
+          }
+        ],
+        "otherDownloads": [
+          {
+            "key": "android32",
+            "label": "পুরনো ৩২-বিট ফোনের জন্য Android APK"
+          },
+          {
+            "key": "windows-zip",
+            "label": "উইন্ডোজ পোর্টেবল zip (ইনস্টল ছাড়া)"
+          }
+        ],
+        "featuresTitle": "ফোন আর পিসি, একসাথে এক হয়ে",
+        "featuresIntro": "আগে যে কাজে তিনটা অ্যাপ লাগত, এখন সব এক জায়গায়।",
+        "features": [
+          {
+            "title": "দ্রুত ফাইল ট্রান্সফার",
+            "text": "একই WiFi-তে, অথবা বাইরে থাকলে ইন্টারনেট দিয়ে, ফোন আর পিসির মধ্যে ছবি, ভিডিও আর ফোল্ডার পাঠান।"
+          },
+          {
+            "title": "রিমোট কন্ট্রোল",
+            "text": "স্মুথ HD ভিডিও, টাচপ্যাড, কীবোর্ড আর জুম দিয়ে ফোন থেকে পিসি কন্ট্রোল করুন — AnyDesk-এর মতো।"
+          },
+          {
+            "title": "ফোন যখন ওয়েবক্যাম",
+            "text": "একই WiFi বা হটস্পটে ফোনের সামনের বা পেছনের ক্যামেরা পিসিতে ব্যবহার করুন।"
+          },
+          {
+            "title": "নেটওয়ার্ক নম্বর",
+            "text": "একটা ৯ সংখ্যার নম্বর আর ইচ্ছেমতো পাসওয়ার্ড দিয়ে যেকোনো জায়গা থেকে বাসার সব ডিভাইসে পৌঁছান।"
+          },
+          {
+            "title": "টেক্সট আর স্ক্রিনশট",
+            "text": "এক ট্যাপে লিংক বা নোট পাঠান, আর যেকোনো কানেক্টেড ডিভাইসের পুরো স্ক্রিনশট নিন।"
+          },
+          {
+            "title": "প্রাইভেসি সবার আগে",
+            "text": "ইন্টারনেট দিয়ে যা যায় সব এন্ড-টু-এন্ড এনক্রিপ্টেড। কোনো সার্ভারে কিছু জমা থাকে না।"
+          }
+        ],
+        "install": [
+          {
+            "title": "ডাউনলোড",
+            "text": "ফোনে Android APK আর পিসিতে Setup ফাইল নামান।"
+          },
+          {
+            "title": "ইনস্টল",
+            "text": "Android-এ জিজ্ঞেস করলে \"Install unknown apps\" চালু করুন। Windows-এ Setup চালিয়ে Next চাপুন।"
+          },
+          {
+            "title": "কানেক্ট",
+            "text": "দুটোতেই MultiDesk খুলুন। একই WiFi-তে থাকলে নিজেরাই একে অপরকে খুঁজে নেবে; বাসার বাইরে থাকলে আপনার নেটওয়ার্ক নম্বর লিখুন।"
+          }
+        ]
+      }
     },
     {
       "id": "autoreloader",
       "name": "Auto Reloader",
-      "status": "soon",
+      "status": "live",
       "icon": "/assets/apps/autoreloader.svg",
       "platforms": [
         "android"
       ],
-      "summary": "Reload any Android app on a fixed or random timer, even with the screen off.",
-      "tagline": "Reload any app on a timer",
-      "description": "Pick an app, set a fixed or random timer, and Auto Reloader reopens it for you — even with the screen off.",
-      "requirements": "Android",
+      "summary": "Reload any Android app or website on a fixed or random timer, even with the screen off.",
+      "tagline": "Reload any app or website on a timer",
+      "description": "Pick an app or a link, set a fixed or random timer, and Auto Reloader reopens or refreshes it for you — even with the screen off. Keep up to three schedules and switch it on from the notification bar.",
+      "requirements": "Android 7.0 and newer",
       "downloads": [
         {
           "key": "android",
@@ -98,8 +168,103 @@
         }
       ],
       "otherDownloads": [],
-      "features": [],
-      "install": []
+      "featuresTitle": "Reloading on autopilot",
+      "featuresIntro": "Set it once, and it keeps going while you do something else.",
+      "features": [
+        {
+          "title": "App or website",
+          "text": "Reload any installed app, or a link in your browser — Chrome reloads the same tab."
+        },
+        {
+          "title": "Fixed or random timer",
+          "text": "Reload at a fixed gap or a random one, from 5 seconds up."
+        },
+        {
+          "title": "Works with the screen off",
+          "text": "Keeps reloading in the background, and can turn the screen off for you (Android 9 and newer)."
+        },
+        {
+          "title": "Three reload styles",
+          "text": "Restart the app, swipe down to refresh, or just open it again."
+        },
+        {
+          "title": "Schedules",
+          "text": "Up to three schedules, overnight times included."
+        },
+        {
+          "title": "One-tap switch, themes and languages",
+          "text": "A Quick Settings switch in the notification bar, 5 themes, and Bangla, English, Hindi and Urdu."
+        }
+      ],
+      "install": [
+        {
+          "title": "Download",
+          "text": "Get the APK on your Android phone."
+        },
+        {
+          "title": "Install",
+          "text": "Allow \"Install unknown apps\" when asked, then tap Install."
+        },
+        {
+          "title": "Allow and start",
+          "text": "Turn on Accessibility for Auto Reloader when it asks (it needs this to reload other apps), pick an app or link, and press Start."
+        }
+      ],
+      "bn": {
+        "summary": "স্ক্রিন অফ থাকলেও যেকোনো অ্যাপ বা ওয়েবসাইট নির্দিষ্ট বা র‍্যান্ডম সময় পরপর অটো রিলোড করে।",
+        "tagline": "যেকোনো অ্যাপ বা ওয়েবসাইট টাইমারে রিলোড",
+        "description": "একটা অ্যাপ বা লিংক বেছে নিন, নির্দিষ্ট বা র‍্যান্ডম টাইমার দিন — স্ক্রিন অফ থাকলেও Auto Reloader নিজেই সেটা আবার খুলবে বা রিফ্রেশ করবে। তিনটা পর্যন্ত শিডিউল রাখা যায়, আর নোটিফিকেশন বার থেকেই চালু-বন্ধ করা যায়।",
+        "requirements": "Android 7.0 বা নতুন",
+        "downloads": [
+          {
+            "key": "android",
+            "label": "অ্যান্ড্রয়েডের জন্য ডাউনলোড",
+            "kind": "APK"
+          }
+        ],
+        "featuresTitle": "রিলোড চলবে নিজে নিজেই",
+        "featuresIntro": "একবার সেট করুন, আপনি অন্য কাজ করলেও এটা চলতে থাকবে।",
+        "features": [
+          {
+            "title": "অ্যাপ বা ওয়েবসাইট",
+            "text": "যেকোনো ইনস্টল করা অ্যাপ, অথবা ব্রাউজারের লিংক রিলোড করুন — Chrome একই ট্যাব রিলোড করে।"
+          },
+          {
+            "title": "নির্দিষ্ট বা র‍্যান্ডম টাইমার",
+            "text": "নির্দিষ্ট বা র‍্যান্ডম বিরতিতে রিলোড, সর্বনিম্ন ৫ সেকেন্ড।"
+          },
+          {
+            "title": "স্ক্রিন অফেও কাজ করে",
+            "text": "ব্যাকগ্রাউন্ডে রিলোড চলতে থাকে, আর চাইলে স্ক্রিন নিজেই অফ করে দেয় (Android 9 বা নতুন)।"
+          },
+          {
+            "title": "তিন রকম রিলোড",
+            "text": "অ্যাপ রিস্টার্ট, নিচে টেনে রিফ্রেশ, অথবা শুধু আবার খোলা।"
+          },
+          {
+            "title": "শিডিউল",
+            "text": "রাতভরসহ তিনটা পর্যন্ত শিডিউল।"
+          },
+          {
+            "title": "এক ট্যাপে চালু, থিম আর ভাষা",
+            "text": "নোটিফিকেশন বারে Quick Settings সুইচ, ৫টা থিম, আর বাংলা, English, हिन्दी ও اردو।"
+          }
+        ],
+        "install": [
+          {
+            "title": "ডাউনলোড",
+            "text": "অ্যান্ড্রয়েড ফোনে APK নামান।"
+          },
+          {
+            "title": "ইনস্টল",
+            "text": "জিজ্ঞেস করলে \"Install unknown apps\" চালু করুন, তারপর Install চাপুন।"
+          },
+          {
+            "title": "অনুমতি দিয়ে শুরু",
+            "text": "অ্যাপ চাইলে Auto Reloader-এর জন্য Accessibility চালু করুন (অন্য অ্যাপ রিলোড করতে এটা লাগে), অ্যাপ বা লিংক বেছে নিয়ে Start চাপুন।"
+          }
+        ]
+      }
     }
   ]
 }
