@@ -40,10 +40,18 @@ export async function onRequest({ request, params, env }) {
   const repo = app.repo || releases.repo || 'mjtechtown/techtownapps';
   const src = `https://github.com/${repo}/releases/download/${encodeURIComponent(app.tag)}/${encodeURIComponent(file.name)}`;
 
-  const upstream = await fetch(src, {
-    method: request.method,
-    redirect: 'follow',
-  });
+  // GitHub now and then answers a single request with an error: try up to 3 times,
+  // and as a last resort use a copy Cloudflare kept from an earlier download.
+  let upstream;
+  for (let i = 0; i < 3; i++) {
+    upstream = await fetch(src, { method: request.method, redirect: 'follow' });
+    if (upstream.ok) break;
+    await new Promise((r) => setTimeout(r, 400 * (i + 1)));
+  }
+  if (!upstream.ok) {
+    const cached = await fetch(src, { method: request.method, redirect: 'follow', cf: { cacheEverything: true, cacheTtl: 86400 } });
+    if (cached.ok) upstream = cached;
+  }
   if (!upstream.ok) {
     if (new URL(request.url).searchParams.has('why')) {
       return Response.json({ status: upstream.status, url: upstream.url, src, body: (await upstream.text()).slice(0, 300) });
