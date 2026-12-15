@@ -1,6 +1,8 @@
 // /download/<app-id>/<file-key>  e.g. /download/multidesk/android
 // Looks up the file in /releases.json and streams it from GitHub Releases,
 // so the visitor only ever sees techtownapps.pages.dev — never a GitHub link.
+// Not cached on purpose: every download reaches GitHub, so GitHub's
+// download_count is the real number (see /stats).
 
 const TYPES = {
   apk: 'application/vnd.android.package-archive',
@@ -41,7 +43,6 @@ export async function onRequest({ request, params, env }) {
   const upstream = await fetch(src, {
     method: request.method,
     redirect: 'follow',
-    cf: { cacheEverything: true, cacheTtl: 86400 },
   });
   if (!upstream.ok) {
     return new Response('This file is not available right now. Please try again in a few minutes.', { status: 502 });
@@ -51,7 +52,7 @@ export async function onRequest({ request, params, env }) {
   const headers = new Headers({
     'Content-Type': TYPES[ext] || 'application/octet-stream',
     'Content-Disposition': `attachment; filename="${file.name.replace(/"/g, '')}"`,
-    'Cache-Control': 'public, max-age=3600',
+    'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
   });
   const len = upstream.headers.get('content-length');

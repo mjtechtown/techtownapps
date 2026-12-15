@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Download stats — TechTown Apps</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.stat{font-family:Sora,sans-serif;font-size:44px;font-weight:800;margin:6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:13px;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto;margin-top:16px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>TechTown <b>Apps</b></span></a><span class="meta">Download stats</span></div></header>
+<main class="wrap sec">
+  <h1 class="h2">Download stats</h1>
+  <p class="sub" id="note">Loading…</p>
+  <div id="out"></div>
+</main>
+<script>
+(function(){
+  var KIND={'old-32bit-phones.apk':'Android (old 32-bit)','.apk':'Android','.exe':'Windows Setup','.zip':'Windows zip'};
+  function kind(n){for(var k in KIND){if(n.slice(-k.length)===k)return KIND[k];}return 'Other';}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fmt(n){return n.toLocaleString('en-US');}
+  Promise.all([
+    fetch('/releases.json',{cache:'no-cache'}).then(function(r){return r.json();}),
+    fetch('/apps.json',{cache:'no-cache'}).then(function(r){return r.json();})
+  ]).then(function(x){
+    var repo=x[0].repo||'mjtechtown/techtownapps';
+    var names={};(x[1].apps||[]).forEach(function(a){names[a.id]=a.name;});
+    return fetch('https://api.github.com/repos/'+repo+'/releases?per_page=100').then(function(r){
+      if(!r.ok)throw new Error('GitHub '+r.status);return r.json();
+    }).then(function(rels){return {rels:rels,names:names};});
+  }).then(function(d){
+    var apps={};
+    d.rels.forEach(function(rel){
+      var m=/^(.+)-v(.+)$/.exec(rel.tag_name);if(!m)return;
+      var id=m[1],ver=m[2];
+      var a=apps[id]||(apps[id]={total:0,kinds:{},versions:[]});
+      var vt=0;
+      rel.assets.forEach(function(as){a.total+=as.download_count;vt+=as.download_count;var k=kind(as.name);a.kinds[k]=(a.kinds[k]||0)+as.download_count;});
+      a.versions.push({ver:ver,date:(rel.published_at||'').slice(0,10),n:vt});
+    });
+    var html='';
+    Object.keys(apps).forEach(function(id){
+      var a=apps[id];
+      html+='<section style="margin-top:40px"><h2 style="font-size:24px;margin:0">'+esc(d.names[id]||id)+'</h2>'+
+        '<div class="stat">'+fmt(a.total)+'</div><div class="meta">downloads in total</div>'+
+        '<div class="tw"><table><thead><tr><th>Platform</th><th class="n">Downloads</th></tr></thead><tbody>'+
+        Object.keys(a.kinds).map(function(k){return '<tr><td>'+esc(k)+'</td><td class="n">'+fmt(a.kinds[k])+'</td></tr>';}).join('')+
+        '</tbody></table></div><div class="tw"><table><thead><tr><th>Version</th><th>Released</th><th class="n">Downloads</th></tr></thead><tbody>'+
+        a.versions.map(function(v){return '<tr><td>'+esc(v.ver)+'</td><td>'+esc(v.date)+'</td><td class="n">'+fmt(v.n)+'</td></tr>';}).join('')+
+        '</tbody></table></div></section>';
+    });
+    document.getElementById('out').innerHTML=html||'<p class="sub">No releases yet.</p>';
+    document.getElementById('note').textContent='Live numbers from the download server. Counted since 15 Dec 2026.';
+  }).catch(function(e){
+    document.getElementById('note').textContent='Could not load the numbers right now ('+e.message+'). Try again in a few minutes.';
+  });
+})();
+</script>
+</body>
+</html>
