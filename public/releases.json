@@ -23,6 +23,18 @@
           "size": 20603072
         }
       }
+    },
+    "autoreloader": {
+      "version": "2.0.17",
+      "tag": "v2.0.17",
+      "repo": "mjtechtown/AutoReloader",
+      "date": "2026-11-30",
+      "files": {
+        "android": {
+          "name": "AutoReloader.apk",
+          "size": 259792
+        }
+      }
     }
   }
 }
