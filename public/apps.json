@@ -1,0 +1,105 @@
+{
+  "apps": [
+    {
+      "id": "multidesk",
+      "name": "MultiDesk",
+      "status": "live",
+      "icon": "/assets/apps/multidesk.png",
+      "platforms": [
+        "windows",
+        "android"
+      ],
+      "summary": "Send files between phone and PC, control your computer from your phone, and use your phone as a webcam.",
+      "tagline": "Your Everyday Digital Toolkit",
+      "description": "Send files between your phone and PC, control your computer from anywhere, and use your phone as a webcam — all in one free app.",
+      "requirements": "Windows 10/11 · Android 6.0 and newer",
+      "downloads": [
+        {
+          "key": "android",
+          "label": "Download for Android",
+          "kind": "APK"
+        },
+        {
+          "key": "windows",
+          "label": "Download for Windows",
+          "kind": "Setup"
+        }
+      ],
+      "otherDownloads": [
+        {
+          "key": "android32",
+          "label": "Android APK for old 32-bit phones"
+        },
+        {
+          "key": "windows-zip",
+          "label": "Windows portable zip (no install)"
+        }
+      ],
+      "featuresTitle": "Your phone and PC, working as one",
+      "featuresIntro": "Everything you used three apps for, in one place.",
+      "features": [
+        {
+          "title": "Fast file transfer",
+          "text": "Send photos, videos and folders between phone and PC on the same WiFi, or over the internet when you are away."
+        },
+        {
+          "title": "Remote control",
+          "text": "Control your PC from your phone with smooth HD video, a touchpad, keyboard and zoom — like AnyDesk."
+        },
+        {
+          "title": "Phone as webcam",
+          "text": "Use your phone camera on your PC, front or back, on the same WiFi or hotspot."
+        },
+        {
+          "title": "Network number",
+          "text": "Reach every device at home from anywhere with one 9-digit number and an optional password."
+        },
+        {
+          "title": "Text and screenshots",
+          "text": "Send a link or note in one tap, and grab a full screenshot of any connected device."
+        },
+        {
+          "title": "Private by design",
+          "text": "Everything that crosses the internet is end-to-end encrypted. Nothing is stored on a server."
+        }
+      ],
+      "install": [
+        {
+          "title": "Download",
+          "text": "Get the Android APK on your phone and the Setup file on your PC."
+        },
+        {
+          "title": "Install",
+          "text": "On Android, allow \"Install unknown apps\" when asked. On Windows, run the Setup and click Next."
+        },
+        {
+          "title": "Connect",
+          "text": "Open MultiDesk on both. On the same WiFi they find each other; away from home, type your network number."
+        }
+      ]
+    },
+    {
+      "id": "autoreloader",
+      "name": "Auto Reloader",
+      "status": "soon",
+      "icon": "/assets/apps/autoreloader.svg",
+      "platforms": [
+        "android"
+      ],
+      "summary": "Reload any Android app on a fixed or random timer, even with the screen off.",
+      "tagline": "Reload any app on a timer",
+      "description": "Pick an app, set a fixed or random timer, and Auto Reloader reopens it for you — even with the screen off.",
+      "requirements": "Android",
+      "downloads": [
+        {
+          "key": "android",
+          "label": "Download for Android",
+          "kind": "APK"
+        }
+      ],
+      "otherDownloads": [],
+      "features": [],
+      "install": []
+    }
+  ]
+}
