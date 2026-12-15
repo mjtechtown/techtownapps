@@ -2,25 +2,25 @@
   "repo": "mjtechtown/techtownapps",
   "apps": {
     "multidesk": {
-      "version": "1.0.28",
-      "tag": "multidesk-v1.0.28",
+      "version": "1.0.34",
+      "tag": "multidesk-v1.0.34",
       "date": "2026-12-15",
       "files": {
         "android": {
-          "name": "MultiDesk-1.0.28.apk",
-          "size": 36178188
+          "name": "MultiDesk-1.0.34.apk",
+          "size": 36509050
         },
         "android32": {
-          "name": "MultiDesk-1.0.28-old-32bit-phones.apk",
-          "size": 28607353
+          "name": "MultiDesk-1.0.34-old-32bit-phones.apk",
+          "size": 28971001
         },
         "windows": {
-          "name": "MultiDesk-Setup-1.0.28.exe",
-          "size": 16603308
+          "name": "MultiDesk-Setup-1.0.34.exe",
+          "size": 16704040
         },
         "windows-zip": {
-          "name": "MultiDesk-Windows-1.0.28.zip",
-          "size": 20603072
+          "name": "MultiDesk-Windows-1.0.34.zip",
+          "size": 20745076
         }
       }
     },
