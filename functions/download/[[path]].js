@@ -45,6 +45,9 @@ export async function onRequest({ request, params, env }) {
     redirect: 'follow',
   });
   if (!upstream.ok) {
+    if (new URL(request.url).searchParams.has('why')) {
+      return Response.json({ status: upstream.status, url: upstream.url, src, body: (await upstream.text()).slice(0, 300) });
+    }
     return new Response('This file is not available right now. Please try again in a few minutes.', { status: 502 });
   }
 
