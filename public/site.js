@@ -203,7 +203,7 @@ var TT = (function () {
   /* ---------------- app page ---------------- */
   function mdArt(icon) {
     return '<div class="md-art" aria-hidden="true">' +
-      '<div class="md-pc"><div class="md-bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span style="margin-left:8px">MultiDesk</span></div>' +
+      '<div class="md-pc"><div class="md-bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span style="margin-left:8px">Fusonity</span></div>' +
       '<div class="md-body"><div class="md-side"><i></i><i></i><i></i><i></i></div><div class="md-radar">' +
       '<div class="r" style="width:230px;height:230px"></div><div class="r" style="width:150px;height:150px"></div>' +
       '<div class="c"><img src="' + esc(icon) + '" alt=""></div>' +

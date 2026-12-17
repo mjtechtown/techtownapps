@@ -2,7 +2,7 @@
   "apps": [
     {
       "id": "multidesk",
-      "name": "MultiDesk",
+      "name": "Fusonity",
       "status": "live",
       "icon": "/assets/apps/multidesk.png",
       "platforms": [
@@ -10,7 +10,7 @@
         "android"
       ],
       "summary": "Send files between phone and PC, control your computer from your phone, and use your phone as a webcam.",
-      "tagline": "Your Everyday Digital Toolkit",
+      "tagline": "One Ecosystem. Infinite Possibilities.",
       "description": "Send files between your phone and PC, control your computer from anywhere, and use your phone as a webcam — all in one free app.",
       "requirements": "Windows 10/11 · Android 6.0 and newer",
       "downloads": [
@@ -74,12 +74,12 @@
         },
         {
           "title": "Connect",
-          "text": "Open MultiDesk on both. On the same WiFi they find each other; away from home, type your network number."
+          "text": "Open Fusonity on both. On the same WiFi they find each other; away from home, type your network number."
         }
       ],
       "bn": {
         "summary": "ফোন আর পিসির মধ্যে ফাইল পাঠান, ফোন দিয়ে কম্পিউটার কন্ট্রোল করুন, আর ফোনকে ওয়েবক্যাম বানান।",
-        "tagline": "আপনার প্রতিদিনের ডিজিটাল টুলকিট",
+        "tagline": "এক ইকোসিস্টেম। অসীম সম্ভাবনা।",
         "description": "ফোন আর পিসির মধ্যে ফাইল পাঠান, যেকোনো জায়গা থেকে কম্পিউটার কন্ট্রোল করুন, আর ফোনকে ওয়েবক্যাম হিসেবে ব্যবহার করুন — সবকিছু একটা ফ্রি অ্যাপে।",
         "requirements": "Windows 10/11 · Android 6.0 বা নতুন",
         "downloads": [
@@ -143,7 +143,7 @@
           },
           {
             "title": "কানেক্ট",
-            "text": "দুটোতেই MultiDesk খুলুন। একই WiFi-তে থাকলে নিজেরাই একে অপরকে খুঁজে নেবে; বাসার বাইরে থাকলে আপনার নেটওয়ার্ক নম্বর লিখুন।"
+            "text": "দুটোতেই Fusonity খুলুন। একই WiFi-তে থাকলে নিজেরাই একে অপরকে খুঁজে নেবে; বাসার বাইরে থাকলে আপনার নেটওয়ার্ক নম্বর লিখুন।"
           }
         ]
       }

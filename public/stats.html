@@ -59,7 +59,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         '</tbody></table></div></section>';
     });
     document.getElementById('out').innerHTML=html||'<p class="sub">No releases yet.</p>';
-    document.getElementById('note').textContent='MultiDesk counted since 15 Dec 2026; Auto Reloader includes its older GitHub downloads. Updates every 15 minutes (last: '+new Date(d.updated).toLocaleString()+').';
+    document.getElementById('note').textContent='Fusonity (formerly MultiDesk) counted since 15 Dec 2026; Auto Reloader includes its older GitHub downloads. Updates every 15 minutes (last: '+new Date(d.updated).toLocaleString()+').';
   }).catch(function(e){
     document.getElementById('note').textContent='Could not load the numbers right now ('+e.message+'). Try again in a few minutes.';
   });
