@@ -2,25 +2,25 @@
   "repo": "mjtechtown/techtownapps",
   "apps": {
     "multidesk": {
-      "version": "1.0.58",
-      "tag": "multidesk-v1.0.58",
-      "date": "2026-12-19",
+      "version": "1.0.77",
+      "tag": "multidesk-v1.0.77",
+      "date": "2026-12-24",
       "files": {
         "android": {
-          "name": "Fusonity-1.0.58.apk",
-          "size": 36723125
+          "name": "Fusonity-1.0.77.apk",
+          "size": 32887047
         },
         "android32": {
-          "name": "Fusonity-1.0.58-old-32bit-phones.apk",
-          "size": 29234214
+          "name": "Fusonity-1.0.77-old-32bit-phones.apk",
+          "size": 29524771
         },
         "windows": {
-          "name": "Fusonity-Setup-1.0.58.exe",
-          "size": 17081537
+          "name": "Fusonity-Setup-1.0.77.exe",
+          "size": 17239181
         },
         "windows-zip": {
-          "name": "Fusonity-Windows-1.0.58.zip",
-          "size": 21218710
+          "name": "Fusonity-Windows-1.0.77.zip",
+          "size": 21477655
         }
       }
     },
