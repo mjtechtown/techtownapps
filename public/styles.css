@@ -139,6 +139,8 @@ a.card:hover{border-color:var(--border-h);color:var(--ink);box-shadow:0 14px 34p
 .others a{font-weight:600}
 .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;text-decoration:none;color:var(--body)}
 .feat .n{width:48px;height:48px;border-radius:14px;background:var(--chip);color:var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:800;font-size:18px}
+.feat-group{grid-column:1/-1;font-size:24px;margin:28px 0 0}
+.feat-group:first-child{margin-top:0}
 .feat h3{font-size:20px;margin:18px 0 8px}
 .feat p{font-size:15px;line-height:1.6;color:var(--body);margin:0}
 .steps .num{font-family:var(--head);font-size:44px;font-weight:800;color:#38D3FF}

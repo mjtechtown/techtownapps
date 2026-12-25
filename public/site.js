@@ -290,7 +290,9 @@ var TT = (function () {
         html += '<section id="features" class="wrap sec"><h2 class="h2">' + esc(L(a, 'featuresTitle') || t('app.features')) + '</h2>' +
           (intro ? '<p class="sub" style="margin-bottom:40px">' + esc(intro) + '</p>' : '<div style="height:28px"></div>') +
           '<div class="grid3">' + feats.map(function (f, i) {
-            return '<div class="card feat"><div class="n">' + num((i < 9 ? '0' : '') + (i + 1)) + '</div><h3>' + esc(f.title) + '</h3><p>' + esc(f.text) + '</p></div>';
+            // "group" is optional: a small heading before the first card of each group
+            var head = f.group && (!i || feats[i - 1].group !== f.group) ? '<h3 class="feat-group">' + esc(f.group) + '</h3>' : '';
+            return head + '<div class="card feat"><div class="n">' + num((i < 9 ? '0' : '') + (i + 1)) + '</div><h3>' + esc(f.title) + '</h3><p>' + esc(f.text) + '</p></div>';
           }).join('') + '</div></section>';
       }
       var steps = L(a, 'install') || [];

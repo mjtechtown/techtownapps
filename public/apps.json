@@ -36,31 +36,122 @@
         }
       ],
       "featuresTitle": "Your phone and PC, working as one",
-      "featuresIntro": "Everything you used three apps for, in one place.",
+      "featuresIntro": "Everything you used many apps for, in one place.",
       "features": [
         {
+          "group": "Connect your devices",
           "title": "Fast file transfer",
           "text": "Send photos, videos and folders between phone and PC on the same WiFi, or over the internet when you are away."
         },
         {
+          "group": "Connect your devices",
           "title": "Remote control",
           "text": "Control your PC from your phone with smooth HD video, a touchpad, keyboard and zoom — like AnyDesk."
         },
         {
+          "group": "Connect your devices",
           "title": "Phone as webcam",
           "text": "Use your phone camera on your PC, front or back, on the same WiFi or hotspot."
         },
         {
+          "group": "Connect your devices",
           "title": "Network number",
           "text": "Reach every device at home from anywhere with one 9-digit number and an optional password."
         },
         {
+          "group": "Connect your devices",
           "title": "Text and screenshots",
           "text": "Send a link or note in one tap, and grab a full screenshot of any connected device."
         },
         {
+          "group": "Connect your devices",
+          "title": "Clipboard Sync",
+          "text": "Copy on the phone and paste on the PC, or the other way round. You can also open your phone's clipboard on the PC."
+        },
+        {
+          "group": "Connect your devices",
+          "title": "Notification Mirror",
+          "text": "See your phone's calls, messages and app notifications on the PC screen while you work."
+        },
+        {
+          "group": "Connect your devices",
+          "title": "Media & Presentation Remote",
+          "text": "Play, pause and skip songs, change the volume and move slides on the PC from your phone."
+        },
+        {
+          "group": "Connect your devices",
           "title": "Private by design",
           "text": "Everything that crosses the internet is end-to-end encrypted. Nothing is stored on a server."
+        },
+        {
+          "group": "On your phone",
+          "title": "Fusonity Downloader",
+          "text": "Open a website in the built-in browser and save its videos, music and files to your phone, with tabs, history, pause and resume. Only save content you have permission to use."
+        },
+        {
+          "group": "On your phone",
+          "title": "Cleaner",
+          "text": "Clear app caches, thumbnails, leftover APKs and empty folders to free up space."
+        },
+        {
+          "group": "On your phone",
+          "title": "Duplicate Files",
+          "text": "Find photos, videos and files that are saved more than once, and delete the extra copies."
+        },
+        {
+          "group": "On your phone",
+          "title": "Old File Finder",
+          "text": "See every file on your phone, oldest first. Preview it, then keep it or delete it."
+        },
+        {
+          "group": "On your phone",
+          "title": "QR Maker",
+          "text": "Make a QR code for a link, text or your WiFi password, then save or share it."
+        },
+        {
+          "group": "On your Windows PC",
+          "title": "Borderless Mouse",
+          "text": "Use one mouse and keyboard for your other PCs and phones on the same WiFi. Just move the pointer past the screen edge."
+        },
+        {
+          "group": "On your Windows PC",
+          "title": "Disk Space",
+          "text": "See which folders and files fill your drive, and check the health of your disk."
+        },
+        {
+          "group": "On your Windows PC",
+          "title": "Always On Top",
+          "text": "Pin any window above the others with one shortcut. Press it again to unpin."
+        },
+        {
+          "group": "On your Windows PC",
+          "title": "Grab And Move",
+          "text": "Hold a key and drag from anywhere in a window to move it. Drag with the right button to resize it."
+        },
+        {
+          "group": "On your Windows PC",
+          "title": "Advanced Paste",
+          "text": "Take a screenshot, then paste only the text from it anywhere."
+        },
+        {
+          "group": "On your Windows PC",
+          "title": "Color Picker",
+          "text": "Pick a color from anywhere on the screen and get its HEX or RGB code, ready to paste."
+        },
+        {
+          "group": "On your Windows PC",
+          "title": "Fast Search",
+          "text": "Find any file or folder on your PC in an instant, from any program."
+        },
+        {
+          "group": "On your Windows PC",
+          "title": "Right-click menu",
+          "text": "Send any file with Fusonity from the right-click menu, or add a ready-made file from your Files Store to any folder."
+        },
+        {
+          "group": "On your Windows PC",
+          "title": "Your own shortcuts",
+          "text": "Change the shortcut of each tool, and choose the programs where it should stay off."
         }
       ],
       "install": [
@@ -105,31 +196,122 @@
           }
         ],
         "featuresTitle": "ফোন আর পিসি, একসাথে এক হয়ে",
-        "featuresIntro": "আগে যে কাজে তিনটা অ্যাপ লাগত, এখন সব এক জায়গায়।",
+        "featuresIntro": "আগে যে কাজে অনেকগুলো অ্যাপ লাগত, এখন সব এক জায়গায়।",
         "features": [
           {
+            "group": "ডিভাইস কানেক্ট করুন",
             "title": "দ্রুত ফাইল ট্রান্সফার",
             "text": "একই WiFi-তে, অথবা বাইরে থাকলে ইন্টারনেট দিয়ে, ফোন আর পিসির মধ্যে ছবি, ভিডিও আর ফোল্ডার পাঠান।"
           },
           {
+            "group": "ডিভাইস কানেক্ট করুন",
             "title": "রিমোট কন্ট্রোল",
             "text": "স্মুথ HD ভিডিও, টাচপ্যাড, কীবোর্ড আর জুম দিয়ে ফোন থেকে পিসি কন্ট্রোল করুন — AnyDesk-এর মতো।"
           },
           {
+            "group": "ডিভাইস কানেক্ট করুন",
             "title": "ফোন যখন ওয়েবক্যাম",
             "text": "একই WiFi বা হটস্পটে ফোনের সামনের বা পেছনের ক্যামেরা পিসিতে ব্যবহার করুন।"
           },
           {
+            "group": "ডিভাইস কানেক্ট করুন",
             "title": "নেটওয়ার্ক নম্বর",
             "text": "একটা ৯ সংখ্যার নম্বর আর ইচ্ছেমতো পাসওয়ার্ড দিয়ে যেকোনো জায়গা থেকে বাসার সব ডিভাইসে পৌঁছান।"
           },
           {
+            "group": "ডিভাইস কানেক্ট করুন",
             "title": "টেক্সট আর স্ক্রিনশট",
             "text": "এক ট্যাপে লিংক বা নোট পাঠান, আর যেকোনো কানেক্টেড ডিভাইসের পুরো স্ক্রিনশট নিন।"
           },
           {
+            "group": "ডিভাইস কানেক্ট করুন",
+            "title": "ক্লিপবোর্ড সিঙ্ক",
+            "text": "ফোনে কপি করে পিসিতে পেস্ট করুন, বা উল্টোটা। পিসি থেকে ফোনের ক্লিপবোর্ডও দেখা যায়।"
+          },
+          {
+            "group": "ডিভাইস কানেক্ট করুন",
+            "title": "নোটিফিকেশন মিরর",
+            "text": "কাজের ফাঁকে ফোনের কল, মেসেজ আর অ্যাপের নোটিফিকেশন পিসির স্ক্রিনেই দেখুন।"
+          },
+          {
+            "group": "ডিভাইস কানেক্ট করুন",
+            "title": "মিডিয়া ও প্রেজেন্টেশন রিমোট",
+            "text": "ফোন থেকেই পিসির গান চালান, থামান, ভলিউম বদলান আর স্লাইড আগে-পিছে নিন।"
+          },
+          {
+            "group": "ডিভাইস কানেক্ট করুন",
             "title": "প্রাইভেসি সবার আগে",
             "text": "ইন্টারনেট দিয়ে যা যায় সব এন্ড-টু-এন্ড এনক্রিপ্টেড। কোনো সার্ভারে কিছু জমা থাকে না।"
+          },
+          {
+            "group": "ফোনের জন্য",
+            "title": "Fusonity Downloader",
+            "text": "অ্যাপের ভেতরের ব্রাউজারে ওয়েবসাইট খুলে ভিডিও, গান আর ফাইল ফোনে নামান। ট্যাব, হিস্টোরি, পজ আর রিজিউম আছে। শুধু অনুমতি আছে এমন কনটেন্ট নামান।"
+          },
+          {
+            "group": "ফোনের জন্য",
+            "title": "ক্লিনার",
+            "text": "অ্যাপের ক্যাশ, থাম্বনেইল, পুরনো APK আর খালি ফোল্ডার মুছে জায়গা খালি করুন।"
+          },
+          {
+            "group": "ফোনের জন্য",
+            "title": "ডুপ্লিকেট ফাইল",
+            "text": "একই ছবি, ভিডিও বা ফাইল একাধিকবার থাকলে খুঁজে বের করে বাড়তি কপি মুছুন।"
+          },
+          {
+            "group": "ফোনের জন্য",
+            "title": "পুরনো ফাইল ফাইন্ডার",
+            "text": "ফোনের সব ফাইল সবচেয়ে পুরনোটা আগে দেখুন। খুলে দেখে রাখুন বা মুছে ফেলুন।"
+          },
+          {
+            "group": "ফোনের জন্য",
+            "title": "QR মেকার",
+            "text": "লিংক, টেক্সট বা WiFi পাসওয়ার্ডের QR কোড বানিয়ে সেভ বা শেয়ার করুন।"
+          },
+          {
+            "group": "উইন্ডোজ পিসির জন্য",
+            "title": "বর্ডারলেস মাউস",
+            "text": "একই WiFi-তে থাকা অন্য পিসি আর ফোন এক মাউস-কীবোর্ডেই চালান। শুধু পয়েন্টার স্ক্রিনের কিনারা পার করে নিন।"
+          },
+          {
+            "group": "উইন্ডোজ পিসির জন্য",
+            "title": "ডিস্ক স্পেস",
+            "text": "কোন ফোল্ডার আর ফাইল ড্রাইভ ভরে রেখেছে দেখুন, সাথে ডিস্কের অবস্থাও জানুন।"
+          },
+          {
+            "group": "উইন্ডোজ পিসির জন্য",
+            "title": "অলওয়েজ অন টপ",
+            "text": "এক শর্টকাটে যেকোনো উইন্ডো সবার উপরে আটকে রাখুন। আবার চাপলে ছেড়ে দেবে।"
+          },
+          {
+            "group": "উইন্ডোজ পিসির জন্য",
+            "title": "গ্র্যাব অ্যান্ড মুভ",
+            "text": "একটা কী চেপে উইন্ডোর যেকোনো জায়গা ধরে টেনে সরান। ডান বাটনে টেনে ছোট-বড় করুন।"
+          },
+          {
+            "group": "উইন্ডোজ পিসির জন্য",
+            "title": "অ্যাডভান্সড পেস্ট",
+            "text": "স্ক্রিনশট নিন, তারপর ছবির ভেতরের শুধু লেখাটুকু যেকোনো জায়গায় পেস্ট করুন।"
+          },
+          {
+            "group": "উইন্ডোজ পিসির জন্য",
+            "title": "কালার পিকার",
+            "text": "স্ক্রিনের যেকোনো জায়গার রং বেছে নিন, HEX বা RGB কোড সাথে সাথে কপি হয়ে যাবে।"
+          },
+          {
+            "group": "উইন্ডোজ পিসির জন্য",
+            "title": "ফাস্ট সার্চ",
+            "text": "যেকোনো সফটওয়্যারে থেকেই পিসির ফাইল বা ফোল্ডার মুহূর্তে খুঁজে নিন।"
+          },
+          {
+            "group": "উইন্ডোজ পিসির জন্য",
+            "title": "রাইট-ক্লিক মেনু",
+            "text": "রাইট-ক্লিক করেই Fusonity দিয়ে ফাইল পাঠান, অথবা Files Store থেকে তৈরি ফাইল যেকোনো ফোল্ডারে যোগ করুন।"
+          },
+          {
+            "group": "উইন্ডোজ পিসির জন্য",
+            "title": "নিজের মতো শর্টকাট",
+            "text": "প্রতিটা টুলের শর্টকাট বদলান, আর কোন সফটওয়্যারে সেটা চলবে না তাও বেছে দিন।"
           }
         ],
         "install": [
