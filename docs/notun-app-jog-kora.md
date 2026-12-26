@@ -18,6 +18,7 @@ Ei file bodlalei website bodle jay — Cloudflare 1–2 minute-e nijei notun ver
 ```json
 {
   "id": "multidesk",                 // link hobe /apps/multidesk  (choto hater, space chara)
+  "slug": "fusonity",                // na dileo hoy: link-e id-r bodole ei naam dekhabe
   "name": "MultiDesk",
   "status": "live",                  // "live" = dekhabe, "soon" = Coming soon, "hidden" = lukano
   "icon": "/assets/apps/multidesk.png",

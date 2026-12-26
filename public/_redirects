@@ -1,2 +1,4 @@
+/apps/multidesk    /apps/fusonity    301
+/apps/multidesk/   /apps/fusonity    301
 /apps/:id    /app    200
 /apps/:id/   /app    200

@@ -2,6 +2,7 @@
   "apps": [
     {
       "id": "multidesk",
+      "slug": "fusonity",
       "name": "Fusonity",
       "status": "live",
       "icon": "/assets/apps/multidesk.png",

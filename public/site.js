@@ -165,7 +165,7 @@ var TT = (function () {
       '<p>' + esc(L(a, 'summary')) + '</p>' +
       '<div class="card-foot"><div class="tags">' + tags + '</div>' + right + '</div>';
     return live
-      ? '<a class="card" href="/apps/' + esc(a.id) + '">' + inner + '</a>'
+      ? '<a class="card" href="/apps/' + esc(a.slug || a.id) + '">' + inner + '</a>'
       : '<div class="card">' + inner + '</div>';
   }
   function moreCard() {
@@ -237,7 +237,7 @@ var TT = (function () {
     var sub = f ? esc(d.kind) + (f.size ? ' · ' + size(f.size) : '') : esc(t('app.btnSoon'));
     var label = '<span class="two"><span class="t">' + esc(d.label) + '</span><span class="s">' + sub + '</span></span>';
     return f
-      ? '<a class="' + cls + '" href="/download/' + esc(a.id) + '/' + esc(d.key) + '" download>' + icon + label + '</a>'
+      ? '<a class="' + cls + '" href="/download/' + esc(a.slug || a.id) + '/' + esc(d.key) + '" download>' + icon + label + '</a>'
       : '<span class="' + cls + '" aria-disabled="true">' + icon + label + '</span>';
   }
 
@@ -249,7 +249,7 @@ var TT = (function () {
     if (id === 'app.html' || id === 'app') id = new URLSearchParams(location.search).get('id') || '';
     var firstDraw = true;
     function draw(apps) {
-      var a = apps.filter(function (x) { return x.id === id; })[0];
+      var a = apps.filter(function (x) { return x.id === id || x.slug === id; })[0];
       if (!a) {
         document.title = t('title.appNf');
         main.innerHTML = '<div class="wrap notfound"><h1 class="h2">' + esc(t('nf.app')) + '</h1><p class="sub" style="margin:0 auto 24px">' + esc(t('nf.appP')) + '</p><a class="btn btn-blue" href="/#apps">' + esc(t('nf.see')) + '</a></div>';
@@ -269,7 +269,7 @@ var TT = (function () {
       if (L(a, 'requirements')) verBits.push(esc(L(a, 'requirements')));
       var others = (L(a, 'otherDownloads') || []).filter(function (d) { return r && r.files && r.files[d.key]; }).map(function (d) {
         var f = r.files[d.key];
-        return '<a href="/download/' + esc(a.id) + '/' + esc(d.key) + '" download>' + esc(d.label) + '</a>' + (f.size ? ' (' + size(f.size) + ')' : '');
+        return '<a href="/download/' + esc(a.slug || a.id) + '/' + esc(d.key) + '" download>' + esc(d.label) + '</a>' + (f.size ? ' (' + size(f.size) + ')' : '');
       });
       var art = ART[a.id] ? ART[a.id](a) : '<div class="big-icon" aria-hidden="true">' + iconHTML(a, '') + '</div>';
 

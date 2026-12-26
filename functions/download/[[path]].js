@@ -4,6 +4,9 @@
 // Not cached on purpose: every download reaches GitHub, so GitHub's
 // download_count is the real number (see /stats). Each download is also logged (see below).
 
+// New address -> the id in releases.json (older app versions still ask for the id).
+const NEW_NAMES = { fusonity: 'multidesk' };
+
 const TYPES = {
   apk: 'application/vnd.android.package-archive',
   exe: 'application/vnd.microsoft.portable-executable',
@@ -59,7 +62,7 @@ export async function onRequest({ request, params, env, waitUntil }) {
     return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
   }
   const parts = Array.isArray(params.path) ? params.path : [params.path];
-  const [id, key] = parts;
+  const id = NEW_NAMES[parts[0]] || parts[0], key = parts[1];
   if (!id || !key) return notFound(request, id);
 
   let releases;
