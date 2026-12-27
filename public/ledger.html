@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Lend &amp; Borrow — Fusonity</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a111e);--card:light-dark(#f2f8ff,#111b2d);--ink:light-dark(#0b1b33,#e9eff8);--sub:light-dark(#55647c,#97a5bb);--line:light-dark(#dbe6f4,#22304a);--get:light-dark(#0d7a43,#4fd18a);--pay:light-dark(#b8321f,#ff8b78);--blue:#0a6cff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Bengali",sans-serif}
+main{max-width:680px;margin:auto;padding:32px 16px 60px}h1{font-size:28px;line-height:1.2;margin:0 0 6px}h2{font-size:18px;margin:0}
+.sub,small{color:var(--sub);font-size:14px}.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+input{width:100%;font:inherit;font-size:24px;letter-spacing:6px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit}
+button{font:inherit;font-weight:600;min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--blue);color:#fff;width:100%;margin-top:12px;cursor:pointer}button:disabled{opacity:.6}
+.err{color:var(--pay);margin:10px 0 0}.sum{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sum b,.net{font-size:22px}.get{color:var(--get)}.pay{color:var(--pay)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.row div:last-child{text-align:right;white-space:nowrap}.done{opacity:.6}
+[hidden]{display:none}
+</style>
+</head>
+<body><main>
+<h1 id="title">A private account</h1>
+<p class="sub" id="intro">Someone who trusts you shared this with you. Enter the PIN they gave you.<br>কেউ আপনাকে বিশ্বাস করে এটা দিয়েছেন। তাঁর দেওয়া পিন লিখুন।</p>
+<form class="box" id="form"><label for="pin">PIN · পিন</label><input id="pin" inputmode="numeric" autocomplete="off" maxlength="12"><button id="go">Open · খুলুন</button><p class="err" id="err" role="alert"></p></form>
+<div id="out"></div>
+</main>
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const un = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+const b64 = (b) => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const parts = () => location.hash.slice(1).split('.');
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const day = (t) => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+let cur = '';
+const money = (v) => cur + Math.abs(v).toLocaleString('en-US', { maximumFractionDigits: 2 });
+
+async function open(pin) {
+  const [id, key] = parts();
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
+  const k = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: un(key), iterations: 60000 }, base, 512));
+  const r = await fetch('/api/ledger/' + encodeURIComponent(id), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ auth: b64(k.slice(32)) }) });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 403) throw `Wrong PIN. ${j.left} tries left. · ভুল পিন, আর ${j.left} বার চেষ্টা করা যাবে।`;
+  if (r.status === 429) throw `Too many tries. Wait ${j.minutes} minutes. · অনেকবার চেষ্টা হয়েছে, ${j.minutes} মিনিট পরে আসুন।`;
+  if (r.status === 404) throw 'This link was switched off, or it is not complete. · লিংকটা বন্ধ করা হয়েছে বা পুরোটা কপি হয়নি।';
+  if (!r.ok) throw 'Not available now. Try again later. · এখন খোলা যাচ্ছে না, পরে চেষ্টা করুন।';
+  const d = un(j.data), aes = await crypto.subtle.importKey('raw', k.slice(0, 32), 'AES-GCM', false, ['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, aes, d.slice(12))));
+}
+
+function draw(m) {
+  cur = m.cur || '';
+  const name = m.name || '', out = $('out');
+  $('title').textContent = `${name}'s dues · দেনা-পাওনা`;
+  $('intro').textContent = `Written by ${name} in Fusonity. Last change: ${day(m.at)}.`;
+  $('form').hidden = true;
+  const people = (m.people || []).map((p) => ({ ...p, net: p.lines.reduce((a, l) => a + (l.gave ? l.left : -l.left), 0) })).sort((a, b) => Math.abs(b.net) - Math.abs(a.net));
+  const sum = (gave) => people.reduce((a, p) => a + p.lines.filter((l) => l.gave === gave).reduce((x, l) => x + l.left, 0), 0);
+  const top = el('div', 'box sum');
+  for (const [t, v, c] of [[`${name} will get · পাবেন`, sum(true), 'get'], [`${name} has to pay · দেবেন`, sum(false), 'pay']]) {
+    const d = el('div'); d.append(el('small', '', t), el('br'), el('b', c, money(v))); top.append(d);
+  }
+  out.append(top);
+  if (!people.length) out.append(el('p', 'sub', 'Nothing is written down. · কিছু লেখা নেই।'));
+  for (const p of people) {
+    const b = el('div', 'box'), h = el('div', 'top');
+    h.append(el('h2', '', p.name), el('b', 'net ' + (p.net > 0 ? 'get' : p.net < 0 ? 'pay' : ''), money(p.net)));
+    b.append(h, el('small', '', p.net > 0 ? `has to pay ${name} · ${name}-কে দেবেন` : p.net < 0 ? `gets this from ${name} · ${name}-এর কাছে পাবেন` : 'settled · শোধ'));
+    for (const l of p.lines) {
+      const r = el('div', 'row' + (l.left ? '' : ' done')), a = el('div'), z = el('div');
+      a.append(el('div', '', l.why || '—'), el('small', '', `${l.gave ? 'given · দেওয়া' : 'taken · নেওয়া'} ${day(l.date)}${l.due && l.left ? ` · due ${day(l.due)}` : ''}`));
+      z.append(el('div', l.left ? (l.gave ? 'get' : 'pay') : '', money(l.left || l.amount)), el('small', '', !l.left ? 'settled · শোধ' : l.left < l.amount ? `left of ${money(l.amount)}` : ''));
+      r.append(a, z); b.append(r);
+    }
+    out.append(b);
+  }
+}
+
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('err').textContent = ''; $('go').disabled = true;
+  try { draw(await open($('pin').value.trim())); }
+  catch (x) { $('err').textContent = typeof x === 'string' ? x : 'No connection, or the link is not complete. · সংযোগ নেই, বা লিংক পুরোটা কপি হয়নি।'; }
+  $('go').disabled = false;
+});
+if (parts().length !== 2 || !parts()[1]) { $('form').hidden = true; $('intro').textContent = 'This link is not complete. Copy the whole link. · লিংকটা পুরোটা কপি হয়নি।'; }
+}
+</script>
+</body></html>
