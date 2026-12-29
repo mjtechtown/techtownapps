@@ -102,7 +102,7 @@ export async function onRequest({ request, params, env, waitUntil }) {
   const ext = file.name.split('.').pop().toLowerCase();
   const headers = new Headers({
     'Content-Type': TYPES[ext] || 'application/octet-stream',
-    'Content-Disposition': `attachment; filename="${file.name.replace(/"/g, '')}"`,
+    'Content-Disposition': `attachment; filename="${(file.as || file.name).replace(/"/g, '')}"`,
     'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
   });

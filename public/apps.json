@@ -13,7 +13,7 @@
       "summary": "Send files between phone and PC, control your computer from your phone, and use your phone as a webcam.",
       "tagline": "One Ecosystem. Infinite Possibilities.",
       "description": "Send files between your phone and PC, control your computer from anywhere, and use your phone as a webcam — all in one free app.",
-      "requirements": "Windows 10/11 · Android 6.0 and newer",
+      "requirements": "Windows 10/11 · Android 7.0 and newer",
       "downloads": [
         {
           "key": "android",
@@ -30,10 +30,6 @@
         {
           "key": "android32",
           "label": "Android APK for old 32-bit phones"
-        },
-        {
-          "key": "windows-zip",
-          "label": "Windows portable zip (no install)"
         }
       ],
       "featuresTitle": "Your phone and PC, working as one",
@@ -81,6 +77,16 @@
         },
         {
           "group": "Connect your devices",
+          "title": "PC Power",
+          "text": "Turn your PC on or off from your phone. To turn it on, the PC needs a LAN cable and Wake on LAN; from outside, another Fusonity device must be online at home."
+        },
+        {
+          "group": "Connect your devices",
+          "title": "Notepad on phone and PC",
+          "text": "Write a note on one and read it on the other. Sign in with Google and your notes stay in your own Google Drive."
+        },
+        {
+          "group": "Connect your devices",
           "title": "Private by design",
           "text": "Everything that crosses the internet is end-to-end encrypted. Nothing is stored on a server."
         },
@@ -88,6 +94,41 @@
           "group": "On your phone",
           "title": "Fusonity Downloader",
           "text": "Open a website in the built-in browser and save its videos, music and files to your phone, with tabs, history, pause and resume. Only save content you have permission to use."
+        },
+        {
+          "group": "On your phone",
+          "title": "Side Ring",
+          "text": "Swipe in from the screen edge to open a ring with your favourite tools, apps and quick switches."
+        },
+        {
+          "group": "On your phone",
+          "title": "Daily Wallet",
+          "text": "Note income and expenses, keep the balance of each account, and see reports by month and year."
+        },
+        {
+          "group": "On your phone",
+          "title": "Lend & Borrow",
+          "text": "Remember who owes whom, and share the list with someone you trust through a private link with a PIN."
+        },
+        {
+          "group": "On your phone",
+          "title": "App Lock",
+          "text": "Lock the apps you choose with a password or your fingerprint."
+        },
+        {
+          "group": "On your phone",
+          "title": "PDF Editor",
+          "text": "Change the text and photos in a PDF, or add new ones, right on your phone."
+        },
+        {
+          "group": "On your phone",
+          "title": "Image to Text",
+          "text": "Take the text out of a photo and copy it."
+        },
+        {
+          "group": "On your phone",
+          "title": "Clipboard Manager",
+          "text": "Find what you copied earlier, and keep your favourites."
         },
         {
           "group": "On your phone",
@@ -108,6 +149,11 @@
           "group": "On your phone",
           "title": "QR Maker",
           "text": "Make a QR code for a link, text or your WiFi password, then save or share it."
+        },
+        {
+          "group": "On your phone",
+          "title": "More small tools",
+          "text": "Code Scanner, ZIP & Unzip, Unit Converter, World Time, BMI Calculator, Speed Test and Device Info. Switch off the ones you do not need."
         },
         {
           "group": "On your Windows PC",
@@ -146,6 +192,11 @@
         },
         {
           "group": "On your Windows PC",
+          "title": "Hover Preview",
+          "text": "Rest the pointer on a file in File Explorer to see the photo, video, PDF or text without opening it."
+        },
+        {
+          "group": "On your Windows PC",
           "title": "Right-click menu",
           "text": "Send any file with Fusonity from the right-click menu, or add a ready-made file from your Files Store to any folder."
         },
@@ -173,7 +224,7 @@
         "summary": "ফোন আর পিসির মধ্যে ফাইল পাঠান, ফোন দিয়ে কম্পিউটার কন্ট্রোল করুন, আর ফোনকে ওয়েবক্যাম বানান।",
         "tagline": "এক ইকোসিস্টেম। অসীম সম্ভাবনা।",
         "description": "ফোন আর পিসির মধ্যে ফাইল পাঠান, যেকোনো জায়গা থেকে কম্পিউটার কন্ট্রোল করুন, আর ফোনকে ওয়েবক্যাম হিসেবে ব্যবহার করুন — সবকিছু একটা ফ্রি অ্যাপে।",
-        "requirements": "Windows 10/11 · Android 6.0 বা নতুন",
+        "requirements": "Windows 10/11 · Android 7.0 বা নতুন",
         "downloads": [
           {
             "key": "android",
@@ -190,10 +241,6 @@
           {
             "key": "android32",
             "label": "পুরনো ৩২-বিট ফোনের জন্য Android APK"
-          },
-          {
-            "key": "windows-zip",
-            "label": "উইন্ডোজ পোর্টেবল zip (ইনস্টল ছাড়া)"
           }
         ],
         "featuresTitle": "ফোন আর পিসি, একসাথে এক হয়ে",
@@ -241,6 +288,16 @@
           },
           {
             "group": "ডিভাইস কানেক্ট করুন",
+            "title": "পিসি পাওয়ার",
+            "text": "ফোন থেকেই পিসি চালু বা বন্ধ করুন। চালু করতে পিসিতে LAN কেবল আর Wake on LAN লাগবে; বাইরে থেকে করতে বাসায় আরেকটা Fusonity ডিভাইস অনলাইন থাকতে হবে।"
+          },
+          {
+            "group": "ডিভাইস কানেক্ট করুন",
+            "title": "ফোন ও পিসিতে একই নোটপ্যাড",
+            "text": "একটাতে নোট লিখুন, অন্যটাতে পড়ুন। Google দিয়ে সাইন ইন করলে নোট আপনার নিজের Google Drive-এ থাকে।"
+          },
+          {
+            "group": "ডিভাইস কানেক্ট করুন",
             "title": "প্রাইভেসি সবার আগে",
             "text": "ইন্টারনেট দিয়ে যা যায় সব এন্ড-টু-এন্ড এনক্রিপ্টেড। কোনো সার্ভারে কিছু জমা থাকে না।"
           },
@@ -248,6 +305,41 @@
             "group": "ফোনের জন্য",
             "title": "Fusonity Downloader",
             "text": "অ্যাপের ভেতরের ব্রাউজারে ওয়েবসাইট খুলে ভিডিও, গান আর ফাইল ফোনে নামান। ট্যাব, হিস্টোরি, পজ আর রিজিউম আছে। শুধু অনুমতি আছে এমন কনটেন্ট নামান।"
+          },
+          {
+            "group": "ফোনের জন্য",
+            "title": "সাইড রিং",
+            "text": "স্ক্রিনের কিনারা থেকে টানলেই পছন্দের টুল, অ্যাপ আর কুইক সুইচের একটা রিং খুলবে।"
+          },
+          {
+            "group": "ফোনের জন্য",
+            "title": "ডেইলি ওয়ালেট",
+            "text": "আয়-ব্যয় লিখে রাখুন, প্রতিটা অ্যাকাউন্টের ব্যালেন্স দেখুন, সাথে মাস ও বছরের রিপোর্ট।"
+          },
+          {
+            "group": "ফোনের জন্য",
+            "title": "দেনা-পাওনা",
+            "text": "কে কার কাছে টাকা পায় লিখে রাখুন, আর পিন দেওয়া ব্যক্তিগত লিংকে বিশ্বস্ত কাউকে দেখান।"
+          },
+          {
+            "group": "ফোনের জন্য",
+            "title": "অ্যাপ লক",
+            "text": "পছন্দের অ্যাপগুলো পাসওয়ার্ড বা ফিঙ্গারপ্রিন্ট দিয়ে লক করে রাখুন।"
+          },
+          {
+            "group": "ফোনের জন্য",
+            "title": "PDF এডিটর",
+            "text": "ফোনেই PDF-এর লেখা আর ছবি বদলান, বা নতুন করে যোগ করুন।"
+          },
+          {
+            "group": "ফোনের জন্য",
+            "title": "ছবি থেকে লেখা",
+            "text": "ছবির ভেতরের লেখা বের করে কপি করুন।"
+          },
+          {
+            "group": "ফোনের জন্য",
+            "title": "ক্লিপবোর্ড ম্যানেজার",
+            "text": "আগে কপি করা লেখা খুঁজে নিন, পছন্দেরগুলো রেখে দিন।"
           },
           {
             "group": "ফোনের জন্য",
@@ -268,6 +360,11 @@
             "group": "ফোনের জন্য",
             "title": "QR মেকার",
             "text": "লিংক, টেক্সট বা WiFi পাসওয়ার্ডের QR কোড বানিয়ে সেভ বা শেয়ার করুন।"
+          },
+          {
+            "group": "ফোনের জন্য",
+            "title": "আরও ছোট ছোট টুল",
+            "text": "কোড স্ক্যানার, ZIP ও আনজিপ, ইউনিট কনভার্টার, বিশ্ব সময়, BMI ক্যালকুলেটর, স্পিড টেস্ট আর ডিভাইস ইনফো। যেটা লাগবে না, বন্ধ রাখুন।"
           },
           {
             "group": "উইন্ডোজ পিসির জন্য",
@@ -303,6 +400,11 @@
             "group": "উইন্ডোজ পিসির জন্য",
             "title": "ফাস্ট সার্চ",
             "text": "যেকোনো সফটওয়্যারে থেকেই পিসির ফাইল বা ফোল্ডার মুহূর্তে খুঁজে নিন।"
+          },
+          {
+            "group": "উইন্ডোজ পিসির জন্য",
+            "title": "হোভার প্রিভিউ",
+            "text": "File Explorer-এ ফাইলের উপর মাউস রাখলেই না খুলে ছবি, ভিডিও, PDF বা লেখা দেখুন।"
           },
           {
             "group": "উইন্ডোজ পিসির জন্য",
