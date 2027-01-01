@@ -34,6 +34,17 @@
           "size": 259792
         }
       }
+    },
+    "khamarboi": {
+      "version": "1.0.2",
+      "tag": "khamarboi-v1.0.2",
+      "date": "2027-01-02",
+      "files": {
+        "android": {
+          "name": "KhamarBoi-1.0.2.apk",
+          "size": 506373
+        }
+      }
     }
   }
 }
