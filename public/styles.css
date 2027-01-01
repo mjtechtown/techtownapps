@@ -185,6 +185,9 @@ a.card:hover{border-color:var(--border-h);color:var(--ink);box-shadow:0 14px 34p
 .ar-row s{display:block;height:8px;border-radius:4px;background:#4A3D40;flex:1;text-decoration:none}
 .ar-btn{margin-top:auto;height:42px;border-radius:14px;background:#E53950}
 
+/* KhamarBoi: a picture of the app */
+.kb-phone{height:auto;align-self:flex-start}.kb-phone img{display:block;width:100%;border-radius:25px}
+
 @media (max-width:900px){.nav{display:none}}
 @media (max-width:640px){
   .h1{font-size:38px}.app-name{font-size:48px}.h2{font-size:30px}.about h2{font-size:28px}
@@ -195,6 +198,6 @@ a.card:hover{border-color:var(--border-h);color:var(--ink);box-shadow:0 14px 34p
   .switch{width:60px;height:34px}.switch .knob{width:25px;height:25px}.switch[aria-checked=true] .knob{transform:translateX(25px)}.switch .side{width:30px}
   .md-art{height:340px}.md-pc{height:250px;right:50px}.md-body{height:220px}.md-side{width:70px}
   .md-phone{width:140px;height:300px;border-radius:24px}.md-mini{height:90px}
-  .ar-art{height:380px}.ar-phone{width:190px;height:370px}.ar-ring{width:120px;height:120px}
+  .ar-art{height:380px}.ar-phone{width:190px;height:370px}.ar-phone.kb-phone{height:auto}.ar-ring{width:120px;height:120px}
 }
 @media (max-width:360px){.brand>span:last-child{display:none}}

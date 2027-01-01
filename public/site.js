@@ -24,7 +24,7 @@ var TT = (function () {
       'about.k': 'About', 'about.h': 'TechTown Apps is the official app store of MJ Tech Town',
       'about.p': 'Created and run by Juwel. Every app here is free, made by me, and shared with my YouTube and Facebook community.',
       'about.fb': 'Facebook page', 'about.tg': 'Telegram channel',
-      'foot.priv': 'Privacy', 'title.priv': 'Fusonity privacy policy — TechTown Apps',
+      'foot.priv': 'Privacy', 'title.priv': 'Fusonity privacy policy — TechTown Apps', 'title.privkb': 'KhamarBoi privacy policy — TechTown Apps', 'app.priv': 'Privacy policy',
       'foot.by': 'by MJ Tech Town · Made by Juwel',
       'theme.label': 'Dark theme', 'lang.label': 'বাংলা',
       'app.back': '← All apps', 'app.free': 'Free', 'app.soonBadge': 'Coming soon',
@@ -59,7 +59,7 @@ var TT = (function () {
       'about.k': 'পরিচিতি', 'about.h': 'TechTown Apps হলো MJ Tech Town-এর অফিশিয়াল অ্যাপ স্টোর',
       'about.p': 'তৈরি ও পরিচালনা করেন জুয়েল। এখানের সব অ্যাপ ফ্রি, আমার নিজের বানানো, আর আমার YouTube ও Facebook কমিউনিটির সাথে শেয়ার করা।',
       'about.fb': 'ফেসবুক পেজ', 'about.tg': 'টেলিগ্রাম চ্যানেল',
-      'foot.priv': 'প্রাইভেসি', 'title.priv': 'Fusonity প্রাইভেসি পলিসি — TechTown Apps',
+      'foot.priv': 'প্রাইভেসি', 'title.priv': 'Fusonity প্রাইভেসি পলিসি — TechTown Apps', 'title.privkb': 'KhamarBoi প্রাইভেসি পলিসি — TechTown Apps', 'app.priv': 'প্রাইভেসি পলিসি',
       'foot.by': 'MJ Tech Town · বানিয়েছেন জুয়েল',
       'theme.label': 'ডার্ক থিম', 'lang.label': 'বাংলা',
       'app.back': '← সব অ্যাপ', 'app.free': 'ফ্রি', 'app.soonBadge': 'শীঘ্রই আসছে',
@@ -226,7 +226,10 @@ var TT = (function () {
       '<div class="ar-row"><i></i><s></s></div><div class="ar-row"><i style="background:#7A6A6E"></i><s></s></div>' +
       '<div class="ar-btn"></div></div></div></div>';
   }
-  var ART = { multidesk: function (a) { return mdArt(a.icon); }, autoreloader: function (a) { return arArt(a.icon); } };
+  function kbArt() {
+    return '<div class="ar-art" aria-hidden="true"><div class="ar-phone kb-phone"><img src="/assets/apps/khamarboi-' + lang() + '.webp" alt=""></div></div>';
+  }
+  var ART = { khamarboi: kbArt, multidesk: function (a) { return mdArt(a.icon); }, autoreloader: function (a) { return arArt(a.icon); } };
 
   function downloadButton(a, d, i) {
     var f = a.release && a.release.files && a.release.files[d.key];
@@ -284,6 +287,7 @@ var TT = (function () {
         '<div class="row">' + (L(a, 'downloads') || []).map(function (d, i) { return downloadButton(a, d, i); }).join('') + '</div>' +
         (verBits.length ? '<p class="ver">' + verBits.join(' · ') + '</p>' : '') +
         (others.length ? '<p class="others">' + esc(t('app.also')) + ' ' + others.join(' · ') + '</p>' : '') +
+        (a.privacy ? '<p class="others"><a href="' + esc(a.privacy) + '">' + esc(t('app.priv')) + '</a></p>' : '') +
         '</div><div class="art">' + art + '</div></div></div></section>';
 
       var feats = L(a, 'features') || [];
